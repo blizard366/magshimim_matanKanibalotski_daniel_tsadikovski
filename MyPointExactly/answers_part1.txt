@@ -1,0 +1,10 @@
+1)The breakpoint isn't hitting because operator<< isn't called in main.
+2)There was a size issue in memcpy because there are two int variables, each int is 4 bytes, so the total size is 4 × 2 = 8 bytes.
+3)What happened: he program crashes with a memory error because two objects end up pointing to the same memory block and try to delete it twice
+no
+the error usually triggers when an object is destroyed (~Point) or at the end of main
+The values change because its a different object and the memory has already been freed or corrupted
+That happens because we copied the pointer itself instead of the data so both objects share the same array
+Set a BP in operator= and it wont hit because Point p2 = p1 is initialization of a new object not assignment to an existing one
+The Copy Constructor is called Point::Point(const Point& other)
+This is a Shallow Copy—it copies the pointer adress rather than allocating a new array and copying its values
